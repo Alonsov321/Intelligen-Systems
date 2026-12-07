@@ -107,7 +107,6 @@
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#CambridgeEnglishScale">
         <rdf:type rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#ExamGradingRelation"/>
-        <situation2:hasGrade>B</situation2:hasGrade>
         <situation2:hasScaleScore>193-199</situation2:hasScaleScore>
     </owl:NamedIndividual>
 </rdf:RDF>
