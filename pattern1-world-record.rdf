@@ -131,9 +131,9 @@
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ontologies/2026/pattern1-world-record#Mens_Marathon_Record_2026">
         <rdf:type rdf:resource="http://www.semanticweb.org/ontologies/2026/pattern1-world-record#WorldRecordRelation"/>
         <pattern1-world-record:inCompetition rdf:resource="http://www.semanticweb.org/ontologies/2026/pattern1-world-record#London_Marathon"/>
-        <pattern1-world-record:category>Men&apos;s Marathon (xsd:string)</pattern1-world-record:category>
-        <pattern1-world-record:recordDate>2026-04-26 (xsd:date)</pattern1-world-record:recordDate>
-        <pattern1-world-record:recordTime>02:02:05 (xsd:string)</pattern1-world-record:recordTime>
+        <pattern1-world-record:category>Men&apos;s Marathon</pattern1-world-record:category>
+        <pattern1-world-record:recordDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-04-26T00:00:00</pattern1-world-record:recordDate>
+        <pattern1-world-record:recordTime>01:59:30</pattern1-world-record:recordTime>
     </owl:NamedIndividual>
     
 
