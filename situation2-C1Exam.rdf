@@ -1,13 +1,15 @@
 <?xml version="1.0"?>
-<rdf:RDF xmlns="http://www.semanticweb.org/datos/ontologies/2026/11/situation2/"
-     xml:base="http://www.semanticweb.org/datos/ontologies/2026/11/situation2/"
+<rdf:RDF xmlns="http://www.semanticweb.org/datos/ontologies/2026/11/situation2"
+     xml:base="http://www.semanticweb.org/datos/ontologies/2026/11/situation2"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:situation2="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#">
-    <owl:Ontology rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation2"/>
+    <owl:Ontology rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation2">
+        <owl:versionIRI rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation2"/>
+    </owl:Ontology>
     
 
 
@@ -45,6 +47,7 @@
     <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation2#hasGrade -->
 
     <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#hasGrade">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#ExamGradingRelation"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
     </owl:DatatypeProperty>
@@ -54,6 +57,7 @@
     <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation2#hasScaleScore -->
 
     <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#hasScaleScore">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#ExamGradingRelation"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
     </owl:DatatypeProperty>
@@ -73,7 +77,9 @@
 
     <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation2#ExamGradingRelation -->
 
-    <owl:Class rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#ExamGradingRelation"/>
+    <owl:Class rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#ExamGradingRelation">
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#LanguageExam"/>
+    </owl:Class>
     
 
 
@@ -98,15 +104,16 @@
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#C1_Advanced">
         <rdf:type rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#LanguageExam"/>
-        <situation2:hasGradingRule rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#CambridgeEnglishScale"/>
+        <situation2:hasGradingRule rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#C1_Advanced_Grade_B"/>
     </owl:NamedIndividual>
     
 
 
-    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation2#CambridgeEnglishScale -->
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation2#C1_Advanced_Grade_B -->
 
-    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#CambridgeEnglishScale">
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#C1_Advanced_Grade_B">
         <rdf:type rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation2#ExamGradingRelation"/>
+        <situation2:hasGrade>B</situation2:hasGrade>
         <situation2:hasScaleScore>193-199</situation2:hasScaleScore>
     </owl:NamedIndividual>
 </rdf:RDF>
