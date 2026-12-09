@@ -1,0 +1,335 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#"
+     xml:base="http://www.semanticweb.org/datos/ontologies/2026/11/situation4"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:situation4="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4">
+        <rdfs:comment xml:lang="en">Pattern 4b (Sequence of Arguments): a stage goes over an ordered sequence of climbs, modelled as a linked list of reified steps.</rdfs:comment>
+        <rdfs:label xml:lang="en">Climb Sequence Relation Pattern</rdfs:label>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasClimb -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasClimb">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Climb"/>
+        <rdfs:comment xml:lang="en">Links a step to the climb it represents.</rdfs:comment>
+        <rdfs:label xml:lang="en">has climb</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasClimbSequence -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasClimbSequence">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Stage"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation"/>
+        <rdfs:comment xml:lang="en">Links a stage to the first step of its sequence of climbs.</rdfs:comment>
+        <rdfs:label xml:lang="en">has climb sequence</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasNextClimbStep -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasNextClimbStep">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation"/>
+        <rdfs:comment xml:lang="en">Orders the steps: links a step to the one that follows it.</rdfs:comment>
+        <rdfs:label xml:lang="en">has next climb step</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasAltitudeM -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasAltitudeM">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Climb"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">Altitude of the summit of the climb in metres.</rdfs:comment>
+        <rdfs:label xml:lang="en">has altitude (m)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasDistanceKm -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasDistanceKm">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Stage"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment xml:lang="en">Length of the stage in kilometres.</rdfs:comment>
+        <rdfs:label xml:lang="en">has distance (km)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasElevationGainM -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasElevationGainM">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Stage"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">Total positive elevation of the stage in metres.</rdfs:comment>
+        <rdfs:label xml:lang="en">has elevation gain (m)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasStageDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasStageDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Stage"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:comment xml:lang="en">Date on which the stage is held.</rdfs:comment>
+        <rdfs:label xml:lang="en">has stage date</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasStageNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasStageNumber">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Stage"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+        <rdfs:comment xml:lang="en">Position of the stage within the race.</rdfs:comment>
+        <rdfs:label xml:lang="en">has stage number</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Climb -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Climb">
+        <rdfs:comment xml:lang="en">A mountain pass or ascent that a stage can go over.</rdfs:comment>
+        <rdfs:label xml:lang="en">Climb</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasClimb"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Climb"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">A step of the ordered sequence of climbs of a stage. Each step points to one climb and to the next step.</rdfs:comment>
+        <rdfs:label xml:lang="en">Climb sequence relation</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#FinalClimbSequenceRelation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#FinalClimbSequenceRelation">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#hasNextClimbStep"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">The last step of a sequence of climbs. It has no next step.</rdfs:comment>
+        <rdfs:label xml:lang="en">Final climb sequence relation</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Stage -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Stage">
+        <rdfs:comment xml:lang="en">A single leg of a multi-stage cycling race.</rdfs:comment>
+        <rdfs:label xml:lang="en">Stage</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation_Stage18_2025_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation_Stage18_2025_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation"/>
+        <hasClimb rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_du_Glandon"/>
+        <hasNextClimbStep rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation_Stage18_2025_2"/>
+        <rdfs:comment xml:lang="en">First step of the sequence of climbs of Stage 18 of the 2025 Tour de France.</rdfs:comment>
+        <rdfs:label xml:lang="en">Climb step 1 of Stage 18 (2025)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation_Stage18_2025_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation_Stage18_2025_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation"/>
+        <hasClimb rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_de_la_Madeleine"/>
+        <hasNextClimbStep rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation_Stage18_2025_3"/>
+        <rdfs:comment xml:lang="en">Second step of the sequence of climbs of Stage 18 of the 2025 Tour de France.</rdfs:comment>
+        <rdfs:label xml:lang="en">Climb step 2 of Stage 18 (2025)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation_Stage18_2025_3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation_Stage18_2025_3">
+        <rdf:type rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#FinalClimbSequenceRelation"/>
+        <hasClimb rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_de_la_Loze"/>
+        <rdfs:comment xml:lang="en">Last step of the sequence of climbs of Stage 18 of the 2025 Tour de France.</rdfs:comment>
+        <rdfs:label xml:lang="en">Climb step 3 of Stage 18 (2025)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_de_la_Loze -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_de_la_Loze">
+        <rdf:type rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Climb"/>
+        <owl:differentFrom rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_de_la_Madeleine"/>
+        <owl:differentFrom rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_du_Glandon"/>
+        <hasAltitudeM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2304</hasAltitudeM>
+        <rdfs:comment xml:lang="en">Hors categorie climb of Stage 18 of the 2025 Tour de France.</rdfs:comment>
+        <rdfs:label xml:lang="en">Col de la Loze</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_de_la_Madeleine -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_de_la_Madeleine">
+        <rdf:type rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Climb"/>
+        <owl:differentFrom rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_du_Glandon"/>
+        <hasAltitudeM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1993</hasAltitudeM>
+        <rdfs:comment xml:lang="en">Hors categorie climb of Stage 18 of the 2025 Tour de France.</rdfs:comment>
+        <rdfs:label xml:lang="en">Col de la Madeleine</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_du_Glandon -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Col_du_Glandon">
+        <rdf:type rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Climb"/>
+        <hasAltitudeM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1924</hasAltitudeM>
+        <rdfs:comment xml:lang="en">Hors categorie climb of Stage 18 of the 2025 Tour de France.</rdfs:comment>
+        <rdfs:label xml:lang="en">Col du Glandon</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Stage_18_Tour_de_France_2025 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Stage_18_Tour_de_France_2025">
+        <rdf:type rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Stage"/>
+        <hasClimbSequence rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation_Stage18_2025_1"/>
+        <hasDistanceKm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">171.5</hasDistanceKm>
+        <hasElevationGainM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5450</hasElevationGainM>
+        <hasStageDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-07-24</hasStageDate>
+        <hasStageNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">18</hasStageNumber>
+        <rdfs:comment xml:lang="en">Mountain stage held on 24 July 2025 from Vif to Courchevel (Col de la Loze).</rdfs:comment>
+        <rdfs:label xml:lang="en">Stage 18 of the 2025 Tour de France</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Climb"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#ClimbSequenceRelation"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation4#Stage"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
