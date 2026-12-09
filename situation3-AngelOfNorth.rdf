@@ -1,13 +1,15 @@
 <?xml version="1.0"?>
-<rdf:RDF xmlns="http://www.semanticweb.org/datos/ontologies/2026/11/situation3/"
-     xml:base="http://www.semanticweb.org/datos/ontologies/2026/11/situation3/"
+<rdf:RDF xmlns="http://www.semanticweb.org/datos/ontologies/2026/11/situation3"
+     xml:base="http://www.semanticweb.org/datos/ontologies/2026/11/situation3"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:situation3="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#">
-    <owl:Ontology rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3"/>
+    <owl:Ontology rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3">
+        <owl:versionIRI rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation3"/>
+    </owl:Ontology>
     
 
 
@@ -25,6 +27,7 @@
     <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation3#hasCommission -->
 
     <owl:ObjectProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#hasCommission">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#CommissionAgreement"/>
         <rdfs:range rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#Commission"/>
     </owl:ObjectProperty>
@@ -34,6 +37,7 @@
     <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation3#hasCommissioned -->
 
     <owl:ObjectProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#hasCommissioned">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#CommissionAgreement"/>
         <rdfs:range rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#Commissioned"/>
     </owl:ObjectProperty>
@@ -43,6 +47,7 @@
     <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation3#hasCommissioner -->
 
     <owl:ObjectProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#hasCommissioner">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#CommissionAgreement"/>
         <rdfs:range rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#Commissioner"/>
     </owl:ObjectProperty>
@@ -52,6 +57,7 @@
     <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation3#hasPurpose -->
 
     <owl:ObjectProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#hasPurpose">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#CommissionAgreement"/>
         <rdfs:range rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#Purpose"/>
     </owl:ObjectProperty>
@@ -72,6 +78,7 @@
     <!-- http://www.semanticweb.org/datos/ontologies/2026/11/situation3#hasCost -->
 
     <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#hasCost">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#CommissionAgreement"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
     </owl:DatatypeProperty>
@@ -173,6 +180,29 @@
         <rdf:type rdf:resource="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#Purpose"/>
     </owl:NamedIndividual>
     
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#Commission"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#CommissionAgreement"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#Commissioned"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#Commissioner"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/datos/ontologies/2026/11/situation3#Purpose"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
 
 <!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
 
